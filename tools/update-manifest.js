@@ -84,14 +84,38 @@ function fmtSize(bytes) {
     return e.mtime > acc ? e.mtime : acc;
   }, entries[0].mtime);
 
+  // 与已有清单合并：删掉旧安装包后，历史版本记录仍保留在 releases.json 里
+  let previous = [];
+  try {
+    const old = JSON.parse(fs.readFileSync(path.join(ROOT, 'releases.json'), 'utf8'));
+    if (old && Array.isArray(old.releases)) previous = old.releases;
+  } catch (e) { previous = []; }
+
+  const merged = new Map();
+  previous.forEach(function (item) {
+    if (item && item.version) merged.set(item.version, item);
+  });
+  // 本次扫描到的版本覆盖同名旧记录（同一版本重建时以最新文件为准）
+  byVersion.forEach(function (item, version) {
+    merged.set(version, item);
+  });
+
+  const sortVersions = function (a, b) {
+    // 简单按构建时间倒序，新的在前
+    const ta = a.builtAt || '';
+    const tb = b.builtAt || '';
+    if (ta === tb) return 0;
+    return ta < tb ? 1 : -1;
+  };
+
   const manifest = {
     product: '雲端',
     company: '雲阁科技工作室',
     author: 'BlackTuanzi',
     // 取安装包里最新的构建时间，保证重复执行不产生无意义的 diff
     updatedAt: latest.toISOString(),
-    note: '本目录只保存构建产物与清单；安装包本身被 .gitignore 排除。',
-    releases: Array.from(byVersion.values())
+    note: '本目录只保存构建产物与清单；安装包本身被 .gitignore 排除。历史版本记录会保留，SHA256SUMS.txt 只列当前存在的文件。',
+    releases: Array.from(merged.values()).sort(sortVersions)
   };
   fs.writeFileSync(path.join(ROOT, 'releases.json'),
     JSON.stringify(manifest, null, 2) + '\n', 'utf8');
