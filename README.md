@@ -18,7 +18,23 @@
 | --- | --- |
 | `SHA256SUMS.txt` | 所有安装包的 SHA256，`sha256sum -c` 兼容格式 |
 | `releases.json` | 结构化清单：版本号 / 构建时间 / 文件大小 / 校验和 |
+| `CHANGELOG.md` | **完整更新日志**，按版本记录每版改了什么 |
+| `RELEASE_NOTES-<版本>.md` | 对应版本的发布说明，可直接粘贴到 GitHub Release |
 | `tools/update-manifest.js` | 扫描安装包并重新生成上面两个文件 |
+
+## 下载安装包
+
+请到仓库右侧的 **[Releases](../../releases)** 页面下载，每个版本附带：
+
+- `雲端-<版本>-便携版.exe`：免安装，双击即用
+- `雲端-<版本>-安装版.exe`：安装向导，可建桌面 / 开始菜单快捷方式
+- `雲端-<版本>-android.apk`：安卓版，需允许「未知来源应用」
+
+下载后可用本仓库的 `SHA256SUMS.txt` 校验完整性。
+
+## 更新日志
+
+版本变更记录见 **[CHANGELOG.md](./CHANGELOG.md)**。
 
 安装包命名约定：
 

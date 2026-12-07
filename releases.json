@@ -2,9 +2,29 @@
   "product": "雲端",
   "company": "雲阁科技工作室",
   "author": "BlackTuanzi",
-  "updatedAt": "2026-11-30T12:57:35.670Z",
+  "updatedAt": "2026-12-07T16:30:46.641Z",
   "note": "本目录只保存构建产物与清单；安装包本身被 .gitignore 排除。历史版本记录会保留，SHA256SUMS.txt 只列当前存在的文件。",
   "releases": [
+    {
+      "version": "1.2.0-beta.21",
+      "builtAt": "2026-12-07T16:30:01.134Z",
+      "files": [
+        {
+          "kind": "便携版",
+          "name": "雲端-1.2.0-beta.21-便携版.exe",
+          "size": 110544013,
+          "sizeText": "105.4 MB",
+          "sha256": "2cdc7aa7d529a32877d3cd717e9f0ab15cee56e361bc5759b1dd39f4366839e5"
+        },
+        {
+          "kind": "安装版",
+          "name": "雲端-1.2.0-beta.21-安装版.exe",
+          "size": 121554423,
+          "sizeText": "115.9 MB",
+          "sha256": "2a4deb82fb990e51cac3baa8e79599d5a378ee896cd15e2911a44d3d615ac0c4"
+        }
+      ]
+    },
     {
       "version": "1.2.0-beta.19",
       "builtAt": "2026-11-30T12:56:56.471Z",
